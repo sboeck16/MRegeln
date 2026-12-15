@@ -2,7 +2,7 @@ package cmd
 
 import (
 	"encoding/json"
-	"fmt"
+	"errors"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -58,7 +58,7 @@ func ReadRuleBook(path, file string) (*RuleBook, error) {
 		var err2 error
 		data, err2 = os.ReadFile(filepath.Join(path, file))
 		if err2 != nil {
-			return nil, fmt.Errorf(err1.Error() + " - " + err2.Error())
+			return nil, errors.New(err1.Error() + " - " + err2.Error())
 		}
 	}
 	ret := &RuleBook{}

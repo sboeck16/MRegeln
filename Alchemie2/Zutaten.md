@@ -6,11 +6,11 @@
 |----------|----------------|--------|
 | Alkohol | 3 | a |
 | Harz | 2 | h@ |
-| Menschenblut | -/15 | b@@ |
+| Menschenblut | 15 | b@@ |
 | Schlamm | 1 | s# |
 | Tierblut | 7 | t@@ |
 | Wasser | 1 | w |
-| Öl | 3 | ö |
+| Öl | 3 | l |
 
 #### Metalle und Salze
 
@@ -21,7 +21,7 @@
 | Gold | 50 | <<<~ |
 | Kupfer | 2 | >^ |
 | Meersalz | 4 | >o |
-| Platin | 100 | + |
+| Platin | 100 | @+ |
 | Quecksilber | 3 | >>>~ |
 | Salz | 2 | o |
 | Silber | 3 | > |
@@ -80,12 +80,12 @@
 | Kohle | 5 | o |
 
 #### Alchemistische Prozeduren
-
-| Substanz | Symbol | Zeit | benötigter Weg |
-|----------|--------|------|----------------|
-| Salbe | S | 3h | - |
-| Trank | T | 1h | - |
-| Gift | G | 2h | - |
-| Grundsubstanz hinzufügen | -Substanzsymbole- | 1h | - |
-| sonst. Substanz hinzufügen | -Substanzsymbole- | 0,5h | - |
+#
+#| Substanz | Preisvorschlag | Symbol | Zeit | benötigter Weg |
+#|----------|----------------|--------|------|----------------|
+#| Salbe | 0 | S | 3h | - |
+#| Trank | 0 | T | 1h | - |
+#| Gift | 0 | G | 2h | - |
+#| Grundsubstanz hinzufügen | -Substanzsymbole- | 1h | - |
+#| sonst. Substanz hinzufügen | -Substanzsymbole- | 0,5h | - |
 
