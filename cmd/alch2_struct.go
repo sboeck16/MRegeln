@@ -270,9 +270,10 @@ var (
 		"h": fr6c1,
 		"l": mr1c2,
 		"w": mr2c10,
-		"s": mr2c10,
+		"s": mr6c11,
 		"b": vr3c1,
 		"t": fr4c5,
+		"v": tr2c1,
 	}
 
 	// VILLAGE
@@ -319,16 +320,22 @@ var (
 	tr1c1 = &MapField{
 		RuneID: ferrum,
 	}
-	tr2c1 = &MapField{
+	tr1c2 = &MapField{
 		RuneID: scien,
 	}
+	tr2c1 = &MapField{}
 	tr2c2 = &MapField{
 		RuneID: magi,
 	}
 	tr2c3 = &MapField{
 		RuneID: konfar,
 	}
-	tr3c1 = &MapField{}
+	tr3c1 = &MapField{
+		RuneID: syma,
+	}
+	tr3c2 = &MapField{
+		RuneID: ur,
+	}
 
 	// Forest
 	// ------
@@ -407,12 +414,13 @@ var (
 		RuneID: konfar,
 	}
 	mr2c9 = &MapField{
-		StopOnPass: true,
-		AddSign:    incrES,
+		AddSign: incrES,
 	}
 	mr2c10 = &MapField{ // start 'w'
 	}
-	mr2c11 = &MapField{}
+	mr2c11 = &MapField{
+		RuneID: scien,
+	}
 	mr2c12 = &MapField{
 		RuneID: flam,
 	}
@@ -435,8 +443,7 @@ var (
 		RuneID: prix,
 	}
 	mr3c8 = &MapField{
-		StopOnPass: true,
-		AddSign:    incrES,
+		AddSign: incrES,
 	}
 	mr3c9 = &MapField{
 		RuneID: mani,
@@ -491,8 +498,7 @@ var (
 		RuneID: nox,
 	}
 	mr5c8 = &MapField{
-		AddSign:    decrES,
-		StopOnPass: true,
+		AddSign: decrES,
 	}
 	mr5c9 = &MapField{
 		RuneID: mort,
@@ -518,8 +524,7 @@ var (
 	}
 	mr6c8 = &MapField{}
 	mr6c9 = &MapField{
-		StopOnPass: true,
-		AddSign:    decrES,
+		AddSign: decrES,
 	}
 	mr6c10 = &MapField{ // start 's'
 	}
@@ -545,9 +550,16 @@ var (
 	dr2c3 = &MapField{}
 	dr2c4 = &MapField{}
 
-	dr3c1 = &MapField{}
-	dr3c2 = &MapField{}
-	dr3c3 = &MapField{}
+	dr3c1 = &MapField{
+		IsCensa: true,
+	}
+	dr3c2 = &MapField{
+		StopOnPass: true,
+		AddSign:    flipES,
+	}
+	dr3c3 = &MapField{
+		RuneID: leko,
+	}
 	dr3c4 = &MapField{
 		RuneID: magi,
 	}
@@ -607,6 +619,10 @@ func init() {
 	// tower
 	// -----
 	tr1c1.ConnDown = tr2c2
+	tr1c1.ConnDS = tr1c2
+
+	tr2c2.ConnUS = tr1c1
+	tr2c2.ConnDown = tr2c3
 
 	tr2c1.ConnDS = tr2c2
 	tr2c1.ConnDown = tr3c1
@@ -614,8 +630,17 @@ func init() {
 
 	tr2c2.ConnDS = tr2c3
 	tr2c2.ConnUS = tr2c1
+	tr2c2.ConnUp = tr1c2
+	tr2c2.ConnDown = tr3c2
+
+	tr2c3.ConnUS = tr2c2
+	tr2c3.ConnDS = vr3c2
 
 	tr3c1.ConnUp = tr2c2
+	tr3c1.ConnDS = tr3c2
+
+	tr3c2.ConnUS = tr3c1
+	tr3c2.ConnUp = tr2c3
 
 	// village
 	// -------

@@ -11,12 +11,13 @@
 | Tierblut | 7 | t@@ |
 | Wasser | 1 | w |
 | Öl | 3 | l |
+| Wein | 3 | v |
 
 #### Metalle und Salze
 
 | Substanz | Preisvorschlag | Symbol |
 |----------|----------------|--------|
-| Blei | 3 | >v |
+| Blei | 2 | >v |
 | Eisen | 2 | ^ |
 | Gold | 50 | <<<~ |
 | Kupfer | 2 | >^ |
@@ -26,7 +27,7 @@
 | Salz | 2 | o |
 | Silber | 3 | > |
 | Steinsalz | 5 | <o |
-| Zinn | 3 | v |
+| Zinn | 2 | v |
 
 #### Edelsteine, Halbedelstein etc.
 
@@ -48,7 +49,7 @@
 
 | Substanz | Preisvorschlag | Symbol | Sammeln |
 |----------|----------------|--------|---------|
-| Bittergrün | 3 | v^o |
+| Bittergrün | 2 | v^o |
 | Brennnessel | 1 | v>o |
 | Honiggras | 2 | vvo |
 | Löwenzahn | 2 | ^>o |

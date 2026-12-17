@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"errors"
+	"html"
 	"os"
 	"regexp"
 	"sort"
@@ -63,7 +64,8 @@ var (
 	alch2MaxPrice int
 	alch2MinPrice int
 
-	//
+	alch2SortString string
+
 	ingredientsData  = map[string]*IngrDescr{}
 	ingredientsStart = []*IngrDescr{}
 	ingredientsAdd   = []*IngrDescr{}
@@ -95,18 +97,20 @@ func init() {
 
 	alch2Cmd.PersistentFlags().IntVarP(&alch2SearchDepth, "maxDepth", "m", 4,
 		"Maximale Suchtiefe für Rezepte (zählt Zusätze)")
+	alch2Cmd.PersistentFlags().StringVarP(&alch2SortString, "sortStr", "s",
+		"zpdS", "Sortieralgo")
 
 	alch2Cmd.PersistentFlags().IntVarP(&alch2MaxDiff, "maxDifficulty", "D", -1,
 		"maximale Schwierigkeit für Rezepte")
 	alch2Cmd.PersistentFlags().IntVarP(&alch2MinDiff, "minDifficulty", "d", -1,
 		"minimale Schwierigkeit für Rezepte")
-	alch2Cmd.PersistentFlags().IntVarP(&alch2MaxCrit, "maxDifficulty", "C", -1,
+	alch2Cmd.PersistentFlags().IntVarP(&alch2MaxCrit, "maxCrit", "C", -1,
 		"maximale Kritikalität für Rezepte")
-	alch2Cmd.PersistentFlags().IntVarP(&alch2MinCrit, "minDifficulty", "c", -1,
+	alch2Cmd.PersistentFlags().IntVarP(&alch2MinCrit, "minCrit", "c", -1,
 		"minimale Kritikalität für Rezepte")
-	alch2Cmd.PersistentFlags().IntVarP(&alch2MaxDiff, "maxES", "E", -1,
+	alch2Cmd.PersistentFlags().IntVarP(&alch2MaxStr, "maxES", "E", -1,
 		"maximale Stärke für Rezepte")
-	alch2Cmd.PersistentFlags().IntVarP(&alch2MinDiff, "minES", "e", -1,
+	alch2Cmd.PersistentFlags().IntVarP(&alch2MinStr, "minES", "e", -1,
 		"minimale Stärke für Rezepte")
 	alch2Cmd.PersistentFlags().IntVarP(&alch2MaxPrice, "maxPrice", "P", -1,
 		"maximaler Preis für Rezepte")
@@ -158,6 +162,8 @@ func searchAlchemicEffect(_ *cobra.Command, args []string) {
 	// filterNoDouble()
 
 	deb(len(recipeList.recipes))
+
+	recipeList.Sort(alch2SortString)
 
 	os.WriteFile("searchhtml.html", []byte(recipeList.GetHTMLTable()), 0664)
 
@@ -478,7 +484,6 @@ func (rsl *RecipeSearchList) filterRecipes() {
 	if !alch2AllowDouble {
 		rsl.filterNoDouble()
 	}
-
 	rsl.FilterMaxES(alch2MaxStr, anMode)
 	rsl.FilterMinES(alch2MinStr, anMode)
 	rsl.FilterMaxDiff(alch2MaxDiff)
@@ -652,19 +657,71 @@ func (rsl *RecipeSearchList) GetHTMLTable() string {
 		if i >= alch2MaxHTMLSize {
 			break
 		}
+		symbols := html.EscapeString(recipe.alchString)
 		ret += "<tr>"
 		ret += "<td>" + strconv.Itoa(recipe.strength) + "</td>"
 		ret += "<td>" + strconv.Itoa(recipe.difficulty+10) + "</td>"
 		ret += "<td>" + strconv.Itoa(recipe.critPoints) + "</td>"
 		ret += "<td>" + strconv.Itoa(recipe.price) + "</td>"
 		ret += "<td>" + strings.Join(recipe.ingredients, ",") + "</td>"
-		ret += "<td>" + recipe.alchString + "</td>"
+		ret += "<td>" + symbols + "</td>"
 		ret += "</tr>\n"
 	}
 
 	ret += "</tbody></table>"
 
 	return ret
+}
+
+func (rsl *RecipeSearchList) Sort(by string) {
+	for i := 0; i < len(by); i++ {
+		sf := by[i : i+1]
+		// symbol s as fallback
+		sfunc := func(i, j int) bool {
+			return rsl.recipes[i].strength < rsl.recipes[j].strength
+		}
+
+		switch sf {
+		case "S":
+			sfunc = func(i, j int) bool {
+				return rsl.recipes[i].strength > rsl.recipes[j].strength
+			}
+		case "p":
+			sfunc = func(i, j int) bool {
+				return rsl.recipes[i].price < rsl.recipes[j].price
+			}
+		case "P":
+			sfunc = func(i, j int) bool {
+				return rsl.recipes[i].price > rsl.recipes[j].price
+			}
+		case "d":
+			sfunc = func(i, j int) bool {
+				return rsl.recipes[i].difficulty < rsl.recipes[j].difficulty
+			}
+		case "D":
+			sfunc = func(i, j int) bool {
+				return rsl.recipes[i].difficulty > rsl.recipes[j].difficulty
+			}
+		case "c":
+			sfunc = func(i, j int) bool {
+				return rsl.recipes[i].critPoints < rsl.recipes[j].critPoints
+			}
+		case "C":
+			sfunc = func(i, j int) bool {
+				return rsl.recipes[i].critPoints > rsl.recipes[j].critPoints
+			}
+		case "z":
+			sfunc = func(i, j int) bool {
+				return rsl.recipes[i].alchString[0] < rsl.recipes[j].alchString[0]
+			}
+		case "Z":
+			sfunc = func(i, j int) bool {
+				return rsl.recipes[i].alchString[0] > rsl.recipes[j].alchString[0]
+			}
+		}
+
+		sort.Slice(rsl.recipes, sfunc)
+	}
 }
 
 ////////////////////////////////////////////////////////////////////////////////
